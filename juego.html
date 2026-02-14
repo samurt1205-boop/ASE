@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+<title>Game</title>
+</head>
+<body>
+
+<!-- MENÚ COMPLETO -->
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="carta.html">Letter</a>
+    <a href="juego.html">Game</a>
+    <a href="corazon.html">Heart</a>
+</div>
+
+<!-- SCOREBOARD -->
+<div class="scoreboard">
+    <h2>Wins</h2>
+    <p>X: <span id="scoreX">0</span></p>
+    <p>O: <span id="scoreO">0</span></p>
+</div>
+
+<!-- TIC TAC TOE -->
+<section class="section">
+    <h1 class="title">Tic Tac Toe</h1>
+    <div id="board"></div>
+    <div id="winner"></div>
+    <button onclick="resetGame()">Restart</button>
+</section>
+
+<!-- DRAW -->
+<section class="section">
+    <h1 class="title">Draw Here</h1>
+    <input type="color" id="colorPicker">
+    <canvas id="draw"></canvas>
+    <button onclick="clearCanvas()">🧹 Clear</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

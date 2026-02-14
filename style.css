@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=UnifrakturCook:wght@700&display=swap');
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #7d7390,
+        #c09dc3,
+        #ffcabb,
+        #ffe5ba,
+        #87afbb,
+        #b5a5d3,
+        #ffcbd7
+    );
+}
+
+/* ===== MENU FIJO GLASS ===== */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px;
+    text-align: center;
+    background: rgba(255,247,240,0.25);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.menu a {
+    margin: 0 25px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #7d7390;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #c19caf;
+}
+
+/* ===== SECCIONES ===== */
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    scroll-snap-align: start;
+    text-align: center;
+    padding-top: 60px;
+}
+
+/* ===== TITULOS ===== */
+.title {
+    font-size: 85px;
+    font-weight: 700;
+    color: #fff7f0;
+    text-shadow:
+        4px 4px 0 #7d7390,
+        8px 8px 20px rgba(0,0,0,0.4);
+}
+
+.small-link {
+    font-size: 45px;
+    cursor: pointer;
+    color: #fff7f0;
+    text-shadow:
+        3px 3px 0 #7d7390,
+        6px 6px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.small-link:hover {
+    transform: scale(1.05);
+}
+
+/* ===== CARTA ===== */
+.letter-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    width: 340px;
+    height: 230px;
+    background: linear-gradient(145deg,#e2b7be,#c19caf);
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.03);
+}
+
+.flap {
+    width: 0;
+    height: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-bottom: 120px solid #b5a5d3;
+    position: absolute;
+    top: -120px;
+    left: 0;
+    transform-origin: bottom;
+    transition: transform 0.8s ease;
+}
+
+/* Fuente Times New Roman para la carta */
+.letter-paper {
+    width: 300px;
+    height: 180px;
+    background: #fff7f0;
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Times New Roman', serif;
+    font-size: 24px;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+    transition: all 0.8s ease;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.letter-paper.show {
+    opacity: 1;
+    transform: translateY(-160px) scale(1);
+}
+
+/* ===== CONFETTI DESDE CARTA ===== */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    animation: explode 2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) rotate(0deg);
+        opacity:1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* ===== SCOREBOARD ===== */
+.scoreboard {
+    position: fixed;
+    left: 20px;
+    top: 120px;
+    background: rgba(255,247,240,0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    font-weight: 600;
+}
+
+/* ===== TIC TAC TOE ===== */
+#board {
+    display: grid;
+    grid-template-columns: repeat(3,120px);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cell {
+    width: 120px;
+    height: 120px;
+    background: #ffe8dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    cursor: pointer;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #c19caf;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #7d7390;
+}
+
+/* =========================
+    🎨 DIBUJO
+========================= */
+const canvas = document.getElementById("draw");
+const ctx = canvas.getContext("2d");
+let painting = false;
+
+// Ajustar tamaño del canvas al tamaño real del elemento
+function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function startPosition(e) {
+    painting = true;
+    draw(e);
+}
+
+function finishedPosition() {
+    painting = false;
+    ctx.beginPath();
+}
+
+function draw(e) {
+    if (!painting) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX || e.touches[0].clientX) - rect.left;
+    const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = document.getElementById("colorPicker").value;
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+}
+
+// Eventos de Mouse
+canvas.addEventListener("mousedown", startPosition);
+canvas.addEventListener("mouseup", finishedPosition);
+canvas.addEventListener("mousemove", draw);
+
+// Eventos de Touch (Móviles)
+canvas.addEventListener("touchstart", (e) => { e.preventDefault(); startPosition(e.touches[0]); });
+canvas.addEventListener("touchend", finishedPosition);
+canvas.addEventListener("touchmove", (e) => { e.preventDefault(); draw(e.touches[0]); });
+
+// Limpiar canvas
+function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+

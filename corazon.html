@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Corazón grande */
+        .heart {
+            font-size: 250px; /* más grande */
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+
+        .heart:active {
+            transform: scale(1.2); /* efecto de pulsación */
+        }
+
+        /* Mini-corazones */
+        .mini-heart {
+            position: fixed; /* para que se muevan sobre toda la pantalla */
+            font-size: 20px;
+            pointer-events: none;
+            opacity: 1;
+            transform: translate(0, 0) rotate(0deg);
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        /* Animación de explosión */
+        @keyframes explode {
+            to {
+                transform: translate(var(--x), var(--y)) rotate(var(--rotate));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Menú fijo glass -->
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="carta.html">Letter</a>
+    <a href="juego.html">Game</a>
+    <a href="corazon.html">Heart</a>
+</div>
+
+<!-- Sección central con corazón -->
+<div class="section">
+    <div class="heart" onclick="createHearts()">❤️</div>
+</div>
+
+<script>
+function createHearts() {
+    const colors = ["#c19caf", "#7d7390", "#ffcabb", "#ffe5ba"];
+    const heartCount = 30; // menos elementos para mejorar rendimiento
+    const bigHeart = document.querySelector(".heart");
+    const rect = bigHeart.getBoundingClientRect();
+
+    // Pulsación rápida
+    bigHeart.style.transform = "scale(1.2)";
+    setTimeout(() => bigHeart.style.transform = "scale(1)", 100);
+
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("div");
+        heart.className = "mini-heart";
+        heart.innerText = "❤️";
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+        // Posición inicial (centro del corazón grande)
+        heart.style.left = rect.left + rect.width / 2 + "px";
+        heart.style.top = rect.top + rect.height / 2 + "px";
+
+        // Destino aleatorio por toda la pantalla
+        const destX = (Math.random() - 0.5) * window.innerWidth * 1.5;
+        const destY = (Math.random() - 0.5) * window.innerHeight * 1.5;
+        const rotate = (Math.random() - 0.5) * 720 + "deg";
+
+        heart.style.setProperty("--x", `${destX}px`);
+        heart.style.setProperty("--y", `${destY}px`);
+        heart.style.setProperty("--rotate", rotate);
+
+        document.body.appendChild(heart);
+
+        // Eliminar del DOM después de la animación
+        setTimeout(() => heart.remove(), 1600);
+    }
+}
+</script>
+
+</body>
+</html>
